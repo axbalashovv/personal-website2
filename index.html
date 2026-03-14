@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Balashov — Developer</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0e0e0e;
+      --surface: #161616;
+      --border: #242424;
+      --text: #e8e8e8;
+      --muted: #888;
+      --accent: #7c6aff;
+      --accent-dim: rgba(124,106,255,.12);
+      --radius: 12px;
+      --max: 720px;
+    }
+
+    [data-theme="light"] {
+      --bg: #ffffff;
+      --surface: #f5f5f5;
+      --border: #e4e4e4;
+      --text: #111111;
+      --muted: #666;
+      --accent: #6355e8;
+      --accent-dim: rgba(99,85,232,.1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(14,14,14,.75);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px;
+      transition: background .3s;
+    }
+    [data-theme="light"] nav { background: rgba(255,255,255,.8); }
+
+    .theme-toggle {
+      background: none; border: 1px solid var(--border);
+      color: var(--muted); cursor: pointer;
+      width: 34px; height: 34px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; transition: all .2s; flex-shrink: 0;
+    }
+    .theme-toggle:hover { color: var(--text); border-color: var(--accent); }
+    nav .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+    nav .logo { font-weight: 600; letter-spacing: -.02em; color: var(--text); text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color .2s; }
+    nav ul a:hover { color: var(--text); }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2rem; }
+    .container { max-width: var(--max); margin: 0 auto; }
+
+    /* ── HERO ── */
+    #hero { padding-top: 7rem; padding-bottom: 5rem; }
+    .hero-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+
+    .avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg, #7c6aff 0%, #c084fc 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; font-weight: 700; color: #fff;
+      flex-shrink: 0;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 700; letter-spacing: -.04em;
+      line-height: 1.15;
+    }
+    .hero-text .role {
+      display: inline-block; margin-top: .5rem;
+      color: var(--accent); font-size: 13px; font-weight: 500;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    .bio {
+      color: var(--muted); max-width: 520px;
+      font-size: 15px; line-height: 1.75;
+    }
+    .hero-links { display: flex; gap: .75rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .55rem 1.1rem; border-radius: 8px;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+      text-decoration: none; transition: all .2s; border: none;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+    }
+    .btn-primary:hover { background: #6b5bf0; }
+    .btn-ghost {
+      background: transparent; color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { color: var(--text); border-color: #444; }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      font-size: .7rem; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.8rem;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid; gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      text-decoration: none; color: inherit;
+      transition: border-color .2s, transform .2s;
+      display: block;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .project-card h3 { font-size: 15px; font-weight: 600; margin-bottom: .4rem; }
+    .project-card p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .project-tags { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .9rem; }
+    .tag {
+      font-size: 11px; padding: .2rem .55rem;
+      border-radius: 20px; background: var(--accent-dim);
+      color: var(--accent); font-weight: 500;
+    }
+    .project-arrow { float: right; color: var(--muted); font-size: 16px; margin-top: -.1rem; }
+
+    /* ── PRICING ── */
+    #pricing { border-top: 1px solid var(--border); }
+    .pricing-grid {
+      display: grid; gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    }
+    .plan {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem 1.6rem;
+      display: flex; flex-direction: column; gap: 1rem;
+      position: relative;
+    }
+    .plan.popular {
+      border-color: var(--accent);
+      background: linear-gradient(160deg, rgba(124,106,255,.07) 0%, var(--surface) 60%);
+    }
+    .popular-badge {
+      position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: #fff;
+      font-size: 10px; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; padding: .2rem .7rem; border-radius: 20px;
+    }
+    .plan-name { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .plan-price { font-size: 2.2rem; font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+    .plan-price span { font-size: 14px; font-weight: 400; color: var(--muted); }
+    .plan-desc { font-size: 13px; color: var(--muted); }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: .55rem; flex: 1; }
+    .plan-features li { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: .5rem; }
+    .plan-features li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .plan .btn { width: 100%; justify-content: center; margin-top: .5rem; }
+
+    /* ── CONTACT ── */
+    #contact { border-top: 1px solid var(--border); }
+    .contact-wrap { display: grid; gap: 3rem; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 600px) { .contact-wrap { grid-template-columns: 1fr; } }
+    .contact-info h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -.03em; margin-bottom: .8rem; }
+    .contact-info p { color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .contact-info .socials { display: flex; gap: .6rem; margin-top: 1.5rem; flex-wrap: wrap; }
+
+    form { display: flex; flex-direction: column; gap: .75rem; }
+    .form-row { display: grid; gap: .75rem; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+
+    input, textarea {
+      width: 100%; padding: .7rem 1rem;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); border-radius: 8px; font-size: 14px;
+      font-family: inherit; outline: none; transition: border-color .2s;
+      resize: vertical;
+    }
+    input::placeholder, textarea::placeholder { color: #555; }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 110px; }
+
+    .form-status {
+      font-size: 13px; color: #4ade80;
+      display: none;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* ── DIVIDER ── */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* ── SCROLL FADE ── */
+    .fade-in { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">Alex Balashov</a>
+  <div class="nav-right">
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark mode">🌙</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="avatar">AB</div>
+      <div class="hero-text">
+        <h1>Alex Balashov</h1>
+        <span class="role">Full-Stack Developer &amp; Designer</span>
+      </div>
+      <p class="bio">
+        I build fast, accessible, and delightful products on the web. Passionate about
+        clean interfaces, systems thinking, and open-source software. Currently available
+        for freelance projects.
+      </p>
+      <div class="hero-links">
+        <a href="#contact" class="btn btn-primary">Get in touch</a>
+        <a href="#projects" class="btn btn-ghost">View work</a>
+        <a href="https://github.com" target="_blank" class="btn btn-ghost">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-title">Projects</p>
+    <div class="projects-grid">
+
+      <a href="#" class="project-card fade-in">
+        <span class="project-arrow">↗</span>
+        <h3>Pulse Analytics</h3>
+        <p>Real-time web analytics dashboard with event tracking, funnels, and heatmaps — no cookie banners needed.</p>
+        <div class="project-tags">
+          <span class="tag">Next.js</span>
+          <span class="tag">ClickHouse</span>
+          <span class="tag">TypeScript</span>
+        </div>
+      </a>
+
+      <a href="#" class="project-card fade-in">
+        <span class="project-arrow">↗</span>
+        <h3>Inkbase</h3>
+        <p>A minimal, local-first note-taking app that syncs via CRDTs. Works offline, no account required.</p>
+        <div class="project-tags">
+          <span class="tag">React</span>
+          <span class="tag">Yjs</span>
+          <span class="tag">IndexedDB</span>
+        </div>
+      </a>
+
+      <a href="#" class="project-card fade-in">
+        <span class="project-arrow">↗</span>
+        <h3>Forma UI</h3>
+        <p>An unstyled, accessible component library for React. Brings WAI-ARIA patterns without the opinionated CSS.</p>
+        <div class="project-tags">
+          <span class="tag">React</span>
+          <span class="tag">Radix</span>
+          <span class="tag">Open Source</span>
+        </div>
+      </a>
+
+      <a href="#" class="project-card fade-in">
+        <span class="project-arrow">↗</span>
+        <h3>Cron Studio</h3>
+        <p>Visual cron expression builder with natural language input, timezone support, and next-run previews.</p>
+        <div class="project-tags">
+          <span class="tag">Svelte</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Vercel</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <p class="section-title">Plans</p>
+    <div class="pricing-grid">
+
+      <!-- Starter -->
+      <div class="plan fade-in">
+        <p class="plan-name">Starter</p>
+        <div class="plan-price">$49<span> / mo</span></div>
+        <p class="plan-desc">Perfect for side-projects and early-stage startups.</p>
+        <ul class="plan-features">
+          <li>1 project</li>
+          <li>Up to 5k monthly users</li>
+          <li>Core components</li>
+          <li>Community support</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Get started</a>
+      </div>
+
+      <!-- Pro (popular) -->
+      <div class="plan popular fade-in">
+        <span class="popular-badge">Most Popular</span>
+        <p class="plan-name">Pro</p>
+        <div class="plan-price">$99<span> / mo</span></div>
+        <p class="plan-desc">For growing products that need more power and flexibility.</p>
+        <ul class="plan-features">
+          <li>Unlimited projects</li>
+          <li>Up to 100k monthly users</li>
+          <li>Full component suite</li>
+          <li>Priority email support</li>
+          <li>Custom domain</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Get started</a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="plan fade-in">
+        <p class="plan-name">Enterprise</p>
+        <div class="plan-price">Custom</div>
+        <p class="plan-desc">Tailored solutions for teams with advanced requirements.</p>
+        <ul class="plan-features">
+          <li>Unlimited everything</li>
+          <li>SLA guarantee</li>
+          <li>Dedicated Slack channel</li>
+          <li>White-labeling</li>
+          <li>Custom integrations</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Contact us</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-title">Contact</p>
+    <div class="contact-wrap">
+
+      <div class="contact-info fade-in">
+        <h2>Let's build<br/>something together.</h2>
+        <p>Whether you have a project in mind, a question, or just want to say hi — my inbox is always open.</p>
+        <div class="socials">
+          <a href="https://twitter.com" target="_blank" class="btn btn-ghost">Twitter ↗</a>
+          <a href="https://linkedin.com" target="_blank" class="btn btn-ghost">LinkedIn ↗</a>
+          <a href="mailto:alex@example.com" class="btn btn-ghost">Email ↗</a>
+        </div>
+      </div>
+
+      <form id="contact-form" class="fade-in" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <input type="text" name="name" placeholder="Your name" required />
+          <input type="email" name="email" placeholder="Email address" required />
+        </div>
+        <input type="text" name="subject" placeholder="Subject" />
+        <textarea name="message" placeholder="Tell me about your project…" required></textarea>
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start; padding:.65rem 1.4rem;">
+          Send message
+        </button>
+        <p class="form-status" id="form-status">Message sent! I'll get back to you soon.</p>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Alex Balashov. Built with plain HTML &amp; CSS.
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Theme toggle
+  const toggle = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+  const saved = localStorage.getItem('theme') || 'dark';
+  root.setAttribute('data-theme', saved);
+  toggle.textContent = saved === 'light' ? '🌙' : '☀️';
+
+  toggle.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    toggle.textContent = next === 'light' ? '🌙' : '☀️';
+    localStorage.setItem('theme', next);
+  });
+
+  // Contact form mock submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Send message';
+      btn.disabled = false;
+      e.target.reset();
+      const status = document.getElementById('form-status');
+      status.style.display = 'block';
+      setTimeout(() => { status.style.display = 'none'; }, 4000);
+    }, 1000);
+  }
+</script>
+
+</body>
+</html>
